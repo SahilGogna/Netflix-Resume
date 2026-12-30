@@ -1,0 +1,36 @@
+{
+  "name": "netflix-resume",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:original": "vite --mode original --host 127.0.0.1",
+    "check": "tsc -b",
+    "build": "npm run check && node scripts/build.mjs",
+    "pdf": "node scripts/pdf.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node tests/smoke.mjs",
+    "record": "node scripts/record.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "11.18.2",
+    "lenis": "1.1.20",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource/bebas-neue": "6.0.0",
+    "@fontsource/instrument-serif": "6.0.0",
+    "@tailwindcss/vite": "4.1.4",
+    "@types/node": "22.19.19",
+    "@types/react": "18.3.20",
+    "@types/react-dom": "18.3.6",
+    "@vitejs/plugin-react": "4.4.1",
+    "playwright": "1.62.1",
+    "tailwindcss": "4.1.4",
+    "typescript": "5.8.3",
+    "vite": "6.4.6"
+  }
+}
