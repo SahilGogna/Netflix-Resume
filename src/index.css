@@ -252,29 +252,6 @@ main {
 .opening .skip-intro {
   white-space: nowrap;
 }
-:root[data-person='sahil'] :is(.title-portrait, .hero-portrait, .about-portrait, .avatar-portrait, .intro-portrait) {
-  /* Frame the existing square headshot to match the tighter original cutout. */
-  clip-path: inset(0 1.2% 0 0);
-}
-:root[data-person='sahil'] .title-portrait {
-  height: 118%;
-}
-:root[data-person='sahil'] .hero-portrait {
-  height: 116%;
-  mask-image:
-    linear-gradient(to bottom, black 64%, transparent 98%),
-    linear-gradient(to right, transparent, black 14%, black 84%, transparent 99%);
-  mask-composite: intersect;
-}
-:root[data-person='sahil'] .about-portrait {
-  height: 109%;
-}
-:root[data-person='sahil'] .avatar-portrait {
-  height: 135%;
-  translate: -50% 0;
-  left: 50%;
-  right: auto;
-}
 :root[data-person='sahil'] .hero-copy h1 {
   letter-spacing: 0.04em;
 }
@@ -321,9 +298,6 @@ main {
 @media (max-width: 1023px) {
   .hero-copy {
     padding-top: 50svh;
-  }
-  :root[data-person='sahil'] .hero-portrait {
-    height: 108%;
   }
   #top .hero-chip:last-child {
     display: none;

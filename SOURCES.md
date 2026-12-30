@@ -11,10 +11,11 @@ The referenced project had no license file at the revision above. This repositor
 
 ## Sahil’s content
 
-The editable profile draws on the following files already in Documents.
+The editable profile draws on files in Documents and on Sahil’s SSD.
 
 - `Resumes/Sahil_Gogna_PM.pdf` for earlier work history, project details and metrics.
-- `portfolio - fable5.1/index.html` and `portfolio - fable5.1/images/sahil-keyed.webp` for the current bio, portrait, talks, teaching and ORU links.
+- `portfolio - fable5.1/index.html` for the current bio, talks, teaching and ORU links.
+- Sony still `DSC00915.JPG`, filed as `BR1510` on Sahil’s Extreme SSD, for the portrait. [portrait-hd.webp](src/assets/sahil/portrait-hd.webp) carries the full 4000 × 6000 photo in upright orientation, with camera metadata removed. The file includes the original background. [portrait.css](src/assets/sahil/portrait.css) uses the transparency from the earlier `sahil-keyed.webp` cutout, stored as `portrait.webp`, to show just the subject in all five views.
 - `ChatGPT/portfolio - gpt6-astra/dist/index.html` and `about-me/index.html` for supporting career history, education and public links.
 
 The 2025 résumé lists the RBC role as current. The newer portfolio describes leaving RBC on January 6, 2026. The local edition uses January 2026 for the transition to full-time work on ORU. Both newer portfolios use “Senior Data Engineer” at RBC Borealis. The older PDF uses “Machine Learning Software Engineer”. This edition uses the newer title. The published partnership address is the contact email. Review dates, wording, figures and contact details before sharing. The 15 selected issues of The ORU Drop occupy the row used for certifications in the reference edition.

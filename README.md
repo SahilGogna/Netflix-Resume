@@ -25,7 +25,8 @@ Both main HTML files in `dist` contain their own typefaces, portrait, styles, sc
 | --- | --- |
 | Name, links, experience, projects, highlights and skills | [src/data/sahil.ts](src/data/sahil.ts) |
 | Published articles | [src/data/writing.ts](src/data/writing.ts) |
-| Cutout portrait | [src/assets/sahil/portrait.webp](src/assets/sahil/portrait.webp) |
+| Camera portrait | [portrait-hd.webp](src/assets/sahil/portrait-hd.webp) |
+| Framing and silhouette | [portrait.css](src/assets/sahil/portrait.css) and the alpha channel of [portrait.webp](src/assets/sahil/portrait.webp) |
 | Profile order and section labels | [src/data/portfolio.ts](src/data/portfolio.ts) |
 | Type, colors and responsive sizing | [src/index.css](src/index.css) |
 | Walkthrough timing | [src/hooks/tour.ts](src/hooks/tour.ts) |

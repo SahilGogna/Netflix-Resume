@@ -1,0 +1,60 @@
+/* The photo supplies all visible color. Only the old cutout's alpha is used to
+   place the full-resolution Sony original in the same silhouette. */
+:root[data-person='sahil'] {
+  --sahil-silhouette: url('./portrait.webp?inline');
+}
+
+:root[data-person='sahil'] :is(.title-portrait, .hero-portrait, .about-portrait, .avatar-portrait, .intro-portrait) {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 15.12%;
+  flex-shrink: 0;
+  /* Keep WebKit from painting photo pixels outside the non-repeating mask. */
+  clip-path: inset(5% 2% 0 5%);
+  mask-image:
+    var(--sahil-silhouette), var(--bottom-fade, linear-gradient(black, black)),
+    var(--side-fade, linear-gradient(black, black));
+  mask-composite: intersect;
+  mask-size:
+    95.6% 96.9%,
+    100% 100%,
+    100% 100%;
+  mask-position:
+    76% bottom,
+    center,
+    center;
+  mask-repeat: no-repeat;
+}
+
+:root[data-person='sahil'] .title-portrait {
+  height: 121.65%;
+  --bottom-fade: linear-gradient(to bottom, black 55%, transparent 98%);
+}
+
+:root[data-person='sahil'] .hero-portrait {
+  height: 119.6%;
+  --bottom-fade: linear-gradient(to bottom, black 64%, transparent 98%);
+  --side-fade: linear-gradient(to right, transparent, black 14%, black 84%, transparent 99%);
+}
+
+:root[data-person='sahil'] .intro-portrait {
+  --bottom-fade: linear-gradient(to bottom, black 60%, transparent);
+}
+
+:root[data-person='sahil'] .about-portrait {
+  height: 112.4%;
+}
+
+:root[data-person='sahil'] .avatar-portrait {
+  height: 139%;
+  bottom: -21%;
+  translate: -50% 0;
+  left: 50%;
+  right: auto;
+}
+
+@media (max-width: 1023px) {
+  :root[data-person='sahil'] .hero-portrait {
+    height: 111.3%;
+  }
+}

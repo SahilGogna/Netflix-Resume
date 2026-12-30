@@ -70,17 +70,37 @@ async function checkPdf(page, person) {
   await page.waitForFunction(() => !document.querySelector('[data-home]').inert);
 }
 
+async function checkPortrait(page, selector) {
+  const portrait = await page
+    .locator(selector)
+    .first()
+    .evaluate(async (img) => {
+      await img.decode();
+      const style = getComputedStyle(img);
+      return {
+        size: [img.naturalWidth, img.naturalHeight],
+        masked: style.maskImage.includes('url('),
+        ratio: img.clientWidth / img.clientHeight,
+      };
+    });
+  assert.deepEqual(portrait.size, [4000, 6000], selector + ' should use the Sony original');
+  assert(portrait.masked, selector + ' should use the silhouette');
+  assert(Math.abs(portrait.ratio - 1) < 0.02, selector + ' should preserve the square framing');
+}
+
 async function desktop() {
   const page = await tab(1440, 900);
   await page.goto(file('index'));
   await page.waitForSelector('[data-play]:enabled');
+  await checkPortrait(page, '.title-portrait');
   await page.locator('[data-play]').click();
+  await checkPortrait(page, '.avatar-portrait');
   await page.locator('[data-profile="recruiter"]').click();
   await home(page);
   await page.waitForTimeout(1700);
   await checkOrder(page, recruiter);
   assert.equal(await page.locator('#top h1').innerText(), 'SAHIL');
-  assert.equal(await page.locator('#top img').evaluate((i) => i.naturalWidth), 1600);
+  await checkPortrait(page, '.hero-portrait');
   assert(
     await page.evaluate(() =>
       ['400 96px "Bebas Neue"', '600 18px Inter', 'italic 32px "Instrument Serif"'].every((face) =>
@@ -91,6 +111,7 @@ async function desktop() {
   await checkPdf(page, 'sahil');
   console.log('✓ Sahil intro, recruiter order, all fonts and byte-identical PDF');
   await page.locator('#top button').filter({ hasText: 'Play Intro' }).click();
+  await checkPortrait(page, '.intro-portrait');
   await page.getByRole('button', { name: 'Pause' }).waitFor();
   await page.keyboard.press('Space');
   await page.getByRole('dialog').getByRole('button', { name: 'Resume', exact: true }).waitFor();
@@ -130,6 +151,9 @@ async function desktop() {
   await page.keyboard.press('Escape');
   await closed(page);
   console.log('✓ Pinned project movement, project detail and switching projects');
+  await scroll(page, '#about');
+  await checkPortrait(page, '.about-portrait');
+  console.log('✓ The HD photo and its silhouette load in all five locations');
   await scroll(page, '#journey');
   await page.locator('[aria-label="Seasons"] button').nth(1).click();
   await page.getByRole('button', { name: 'Play The Classroom' }).click();
@@ -203,6 +227,7 @@ async function mobile() {
   await swipe();
   await home(page);
   await page.waitForTimeout(1800);
+  await checkPortrait(page, '.hero-portrait');
   await checkOrder(page, recruiter);
   await checkPdf(page, 'sahil');
   await page.getByRole('button', { name: 'Open menu' }).tap();
